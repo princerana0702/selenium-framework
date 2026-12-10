@@ -54,4 +54,14 @@ public class LoginTest extends BaseTest {
 
         Assert.assertTrue(login.getFlashMessage().contains("You logged out of the secure area!"));
     }
+    @Test(priority = 6, description = "Username case-sensitive hona chahiye")
+    @Severity(SeverityLevel.NORMAL)
+    @Description("Sahi password ke saath 'TomSmith' (capital letters) se login nahi hona chahiye")
+    public void caseSensitiveUsernameTest() {
+        LoginPage login = new LoginPage(driver);
+        login.loginAs("TomSmith", ConfigReader.get("password"));
+
+        Assert.assertTrue(login.getFlashMessage().contains("Your username is invalid!"),
+                "Capital letters wale username se login ho gaya - case-sensitivity check fail");
+    }
 }
