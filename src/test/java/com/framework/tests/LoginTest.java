@@ -64,4 +64,13 @@ public class LoginTest extends BaseTest {
         Assert.assertTrue(login.getFlashMessage().contains("Your username is invalid!"),
                 "Capital letters wale username se login ho gaya - case-sensitivity check fail");
     }
+    @Test(priority = 7, description = "Login page sahi se khulna chahiye")
+    @Severity(SeverityLevel.BLOCKER)
+    @Description("Login page ka title 'The Internet' hona chahiye")
+    public void loginPageTitleTest() {
+        LoginPage login = new LoginPage(driver);
+
+        Assert.assertEquals(login.getTitle(), "The Internet",
+                "Login page ka title galat hai - page sahi se nahi khula");
+    }
 }
