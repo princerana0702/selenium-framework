@@ -14,7 +14,7 @@ pipeline {
 
     // CI: har push par build (GitHub webhook) + raat ko nightly run
     triggers {
-        
+
         cron('H 2 * * *')
     }
 
